@@ -1,0 +1,67 @@
+/**
+ * ui/styles/screens.css
+ *
+ * TEK İŞİ: BriefForm, RaceTrack, PodiumReveal bileşenlerinin görsel stili.
+ * Sınıf isimleri bileşen adına göre prefixlenmiş (brief-, lane-, podium-)
+ * ki üç bileşenin stilleri birbirine karışmasın. tokens.css'i import eder.
+ */
+@import "./tokens.css";
+
+.brief-form { max-width: 640px; margin: 0 auto; }
+.brief-form__textarea {
+  width: 100%; min-height: 100px; background: var(--pd-panel);
+  border: 1px solid var(--pd-line); border-radius: 10px; color: var(--pd-text);
+  font-family: var(--pd-font-body); font-size: 14px; padding: 14px; resize: vertical;
+}
+.brief-form__row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.brief-form__select {
+  background: var(--pd-panel-2); border: 1px solid var(--pd-line); color: var(--pd-text);
+  border-radius: 8px; padding: 8px 12px; font-family: var(--pd-font-body); font-size: 13px;
+}
+.brief-form__submit {
+  background: var(--pd-gold); color: #1a1305; border: none; border-radius: 8px;
+  font-weight: 700; padding: 10px 20px; cursor: pointer; margin-left: auto;
+}
+.brief-form__submit:disabled { opacity: .4; cursor: default; }
+
+.race-track {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+}
+.lane {
+  background: var(--pd-panel); border: 1px solid var(--pd-line); border-radius: 10px;
+  padding: 16px; min-height: 260px; display: flex; flex-direction: column;
+  transition: border-color .25s, transform .2s, opacity .2s;
+}
+.lane--picked { border-color: var(--pd-gold); transform: translateY(-3px); }
+.lane--faded { opacity: .4; }
+.lane__head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.lane__name { font-family: var(--pd-font-display); font-size: 20px; letter-spacing: 2px; }
+.lane__status { font-family: var(--pd-font-mono); font-size: 11px; color: var(--pd-muted); }
+.lane__body {
+  font-family: var(--pd-font-mono); font-size: 12.5px; line-height: 1.6;
+  color: #c9d2e8; flex: 1; white-space: pre-wrap;
+}
+.lane__pick-btn {
+  margin-top: 14px; background: transparent; border: 1px solid var(--pd-line);
+  color: var(--pd-text); font-weight: 600; font-size: 13px; padding: 10px;
+  border-radius: 7px; cursor: pointer;
+}
+.lane--picked .lane__pick-btn { background: var(--pd-gold); color: #1a1305; border-color: var(--pd-gold); }
+.lane__pick-btn:disabled { opacity: .35; cursor: default; }
+
+.podium { display: flex; align-items: flex-end; justify-content: center; gap: 18px; height: 220px; }
+.podium__bar {
+  width: 130px; border-radius: 8px 8px 0 0; display: flex; flex-direction: column;
+  align-items: center; padding-top: 14px; font-family: var(--pd-font-display);
+  transition: height .8s cubic-bezier(.2,.9,.3,1);
+}
+.podium__bar--1 { background: linear-gradient(180deg, #f6d583, var(--pd-gold)); height: 200px; color: #3a2a05; }
+.podium__bar--2 { background: linear-gradient(180deg, #e4e8f1, var(--pd-silver)); height: 150px; color: #2c2f3a; }
+.podium__bar--3 { background: linear-gradient(180deg, #e0a075, var(--pd-bronze)); height: 105px; color: #3a220f; }
+.podium__bar--4 { background: linear-gradient(180deg, #3a4666, #293650); height: 65px; color: var(--pd-text); }
+.podium__rank { font-size: 34px; line-height: 1; }
+.podium__model {
+  font-family: var(--pd-font-body); font-size: 12px; font-weight: 600;
+  margin-top: 6px; text-align: center; padding: 0 6px;
+}
+.podium__note { text-align: center; margin-top: 22px; font-size: 13px; color: var(--pd-muted); }

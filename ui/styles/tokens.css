@@ -1,0 +1,25 @@
+/**
+ * ui/styles/tokens.css
+ *
+ * TEK İŞİ: tasarım değerlerini (renk, font) CSS değişkeni olarak tutmak.
+ * Bir rengi değiştirmek istediğinde SADECE burası değişir — hiçbir
+ * bileşen dosyasında hardcoded hex kod olmamalı.
+ * Kaynak: podyum-kor-yaris-prototip.html prototipindeki palet.
+ */
+
+:root {
+  --pd-ink: #0b1220;
+  --pd-panel: #121b30;
+  --pd-panel-2: #16213b;
+  --pd-line: #223056;
+  --pd-gold: #e8b84b;
+  --pd-silver: #c7cdd0;
+  --pd-bronze: #c97c4b;
+  --pd-live: #ff6b4a;
+  --pd-text: #f1efea;
+  --pd-muted: #8891a6;
+
+  --pd-font-display: "Bebas Neue", sans-serif;
+  --pd-font-body: "Inter", sans-serif;
+  --pd-font-mono: "JetBrains Mono", monospace;
+}
